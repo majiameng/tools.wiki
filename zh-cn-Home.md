@@ -301,6 +301,29 @@ $prd = $rsa->privDecrypt($pue);
 echo "解密后数据:" . $prd;
 ```
 
+#### 2.10.创建压缩包
+```
+use tinymeng\tools\ZipTool;
+// 创建压缩包
+        $pathName = '/www/wwwroot/';// 创建压缩包保存路径
+        FileTool::mkdir($pathName);
+        $file_name = '项目数据报表';// 压缩包名称,组件会自动拼接.zip
+        $zipUtil  = ZipTool::init()->open($pathName.$file_name);
+
+        // 需要加入压缩包的文件
+        $file = '/www/wwwroot/a.txt';
+        $zipUtil->addFileContent('a.txt',file_get_contents($file));
+        // 需要加入压缩包的文件
+        $file = '/www/wwwroot/b.png';
+        $zipUtil->addFileContent('b.png',file_get_contents($file));
+        // 压缩包保存
+        $zipUtil->save();
+        // 保存后文件在
+        echo $zipUtil->getFileName();
+
+```
+
+
 
 #### 查看 [tools升级日志](https://github.com/majiameng/tools/blob/master/Update_README.md)
 
